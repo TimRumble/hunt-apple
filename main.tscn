@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dtqtreyomjh4c"]
+
+[ext_resource type="Script" uid="uid://ccaom62cnjh21" path="res://scripts/main.gd" id="1_i3vxn"]
+[ext_resource type="PackedScene" uid="uid://dk8v5b6i5dol4" path="res://SCENES/level.tscn" id="2_jsldp"]
+[ext_resource type="PackedScene" uid="uid://drq357yf4fpm2" path="res://SCENES/character_body_2d.tscn" id="3_0u8pi"]
+[ext_resource type="AudioStream" uid="uid://dj56takq483cc" path="res://assets/music.ogg" id="6_ys6xq"]
+
+[node name="main" type="Node2D" unique_id=1810455627]
+script = ExtResource("1_i3vxn")
+
+[node name="level" parent="." unique_id=692330334 instance=ExtResource("2_jsldp")]
+
+[node name="CharacterBody2D" parent="." unique_id=593607293 instance=ExtResource("3_0u8pi")]
+position = Vector2(45, 457)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=676840904]
+stream = ExtResource("6_ys6xq")
+autoplay = true
