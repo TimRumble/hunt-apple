@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://dsn5trwkj0jje"]
+
+[ext_resource type="Script" uid="uid://bxtkihhka7d2n" path="res://scripts/bouncer.gd" id="1_wi4v5"]
+[ext_resource type="Texture2D" uid="uid://coqisxet0fswn" path="res://assets/b132459d-6ee0-487b-bae5-dffdf49f756d.png" id="2_0ob8m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwby0"]
+atlas = ExtResource("2_0ob8m")
+region = Rect2(613, 0, 302, 453)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixveg"]
+atlas = ExtResource("2_0ob8m")
+region = Rect2(915, 0, 302, 453)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2yswj"]
+atlas = ExtResource("2_0ob8m")
+region = Rect2(1217, 0, 302, 453)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agnha"]
+atlas = ExtResource("2_0ob8m")
+region = Rect2(9, 453, 302, 453)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_317ag"]
+atlas = ExtResource("2_0ob8m")
+region = Rect2(311, 453, 302, 453)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4sl2n"]
+atlas = ExtResource("2_0ob8m")
+region = Rect2(613, 453, 302, 453)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jv3o1"]
+atlas = ExtResource("2_0ob8m")
+region = Rect2(1217, 453, 302, 453)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4wbmw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwby0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixveg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2yswj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agnha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_317ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_317ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4sl2n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4sl2n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jv3o1")
+}],
+"loop": 0,
+"name": &"bounce",
+"speed": 17.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4wbmw"]
+size = Vector2(111, 87)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6utf8"]
+size = Vector2(187, 54)
+
+[node name="bouncer" type="Area2D" unique_id=107639079]
+script = ExtResource("1_wi4v5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2008366603]
+position = Vector2(207, 15)
+sprite_frames = SubResource("SpriteFrames_4wbmw")
+animation = &"bounce"
+frame = 8
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=983689017]
+position = Vector2(209.5, 142.5)
+shape = SubResource("RectangleShape2D_4wbmw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1149093742]
+position = Vector2(211.5, 73)
+shape = SubResource("RectangleShape2D_6utf8")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1508364703]
+position = Vector2(208, 209)
+shape = SubResource("RectangleShape2D_6utf8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
