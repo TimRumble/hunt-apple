@@ -35,7 +35,7 @@
 
   ### Or try the demo
     1. Click the link below
-       - [DEMO](https://mhmd242.itch.io/apple-hunter)
+      (https://mhmd242.itch.io/apple-hunter)
     2. Jump in and have fun
 
 ## AI Disclosure
